@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { type FormEvent, type ReactNode, useEffect, useState } from 'react';
+import { type FormEvent, type ReactNode, useEffect, useId, useState } from 'react';
 import { CheckboxGroup } from '../components/forms/CheckboxGroup';
 import { DateField } from '../components/forms/DateField';
 import { ScaleSelector } from '../components/forms/ScaleSelector';
@@ -116,6 +116,7 @@ interface RegistroScreenProps {
 }
 
 export function RegistroScreen({ initialDate }: RegistroScreenProps) {
+  const pulseHintId = useId();
   const today = toDateKey(new Date());
   const [minDate, setMinDate] = useState<string | undefined>();
   const [date, setDate] = useState(initialDate ?? today);
@@ -242,9 +243,13 @@ export function RegistroScreen({ initialDate }: RegistroScreenProps) {
         {isAndroidBridgeAvailable() && <WatchDataPreview key={date} date={date} onUse={applyWatchData} />}
 
         <FormCard title="Pulso">
+          <p id={pulseHintId} className="-mt-2 text-sm text-ink-soft dark:text-ink-soft-dark">
+            LPM significa latidos por minuto. Puedes anotar los valores de tu pulso en reposo, mínimo y máximo.
+          </p>
           <div className="grid grid-cols-3 gap-2">
             <TextField
               label="LPM reposo"
+              descriptionId={pulseHintId}
               type="number"
               min="0"
               value={form.restingHeartRate}
@@ -252,6 +257,7 @@ export function RegistroScreen({ initialDate }: RegistroScreenProps) {
             />
             <TextField
               label="LPM mín."
+              descriptionId={pulseHintId}
               type="number"
               min="0"
               value={form.minHeartRate}
@@ -259,6 +265,7 @@ export function RegistroScreen({ initialDate }: RegistroScreenProps) {
             />
             <TextField
               label="LPM máx."
+              descriptionId={pulseHintId}
               type="number"
               min="0"
               value={form.maxHeartRate}
@@ -302,6 +309,7 @@ export function RegistroScreen({ initialDate }: RegistroScreenProps) {
           {/* En su propia fila: al lado de las horas, los botones se cortaban. */}
           <ScaleSelector
             label="Calidad de sueño"
+            hint="1 = muy mala · 5 = muy buena"
             value={form.sleepQuality}
             onChange={(value) => updateField('sleepQuality', value)}
           />
@@ -326,8 +334,18 @@ export function RegistroScreen({ initialDate }: RegistroScreenProps) {
         </FormCard>
 
         <FormCard title="Energía y ánimo">
-          <ScaleSelector label="Energía" value={form.energy} onChange={(value) => updateField('energy', value)} />
-          <ScaleSelector label="Ánimo" value={form.mood} onChange={(value) => updateField('mood', value)} />
+          <ScaleSelector
+            label="Energía"
+            hint="1 = muy baja · 5 = muy alta"
+            value={form.energy}
+            onChange={(value) => updateField('energy', value)}
+          />
+          <ScaleSelector
+            label="Ánimo"
+            hint="1 = muy bajo · 5 = muy bueno"
+            value={form.mood}
+            onChange={(value) => updateField('mood', value)}
+          />
         </FormCard>
 
         <FormCard title="Hábitos">
