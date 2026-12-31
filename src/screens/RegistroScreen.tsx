@@ -243,8 +243,10 @@ export function RegistroScreen({ initialDate }: RegistroScreenProps) {
         {isAndroidBridgeAvailable() && <WatchDataPreview key={date} date={date} onUse={applyWatchData} />}
 
         <FormCard title="Pulso">
-          <p id={pulseHintId} className="-mt-2 text-sm text-ink-soft dark:text-ink-soft-dark">
-            LPM significa latidos por minuto. Puedes anotar los valores de tu pulso en reposo, mínimo y máximo.
+          <p className="-mt-2 text-sm text-ink-soft dark:text-ink-soft-dark">
+            {/* Solo la definición va enlazada: un lector de pantalla la repite en cada campo de pulso. */}
+            <span id={pulseHintId}>LPM significa latidos por minuto.</span> Puedes anotar los valores de tu pulso en
+            reposo, mínimo y máximo.
           </p>
           <div className="grid grid-cols-3 gap-2">
             <TextField
