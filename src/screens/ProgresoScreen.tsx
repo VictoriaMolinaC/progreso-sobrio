@@ -52,7 +52,14 @@ export function ProgresoScreen({ onEditDate, theme }: ProgresoScreenProps) {
         ))}
       </div>
 
-      {tab === 'historial' && <HistorialList onEdit={onEditDate} />}
+      {tab === 'historial' && (
+        <>
+          <p className="mb-3 text-sm text-ink-soft dark:text-ink-soft-dark">
+            Ansias: 1 = nada · 5 = muchas. Ánimo: 1 = muy bajo · 5 = muy bueno. LPM = latidos por minuto.
+          </p>
+          <HistorialList onEdit={onEditDate} />
+        </>
+      )}
       {tab === 'calendario' && <CalendarView onSelectDate={onEditDate} />}
       {tab === 'graficas' && (
         <Suspense fallback={<p className="text-center text-ink-soft dark:text-ink-soft-dark">Cargando gráficas…</p>}>

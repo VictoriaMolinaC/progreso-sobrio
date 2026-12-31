@@ -7,15 +7,17 @@ interface TextFieldProps {
   step?: string;
   min?: string;
   suffix?: string;
+  descriptionId?: string;
 }
 
-export function TextField({ label, value, onChange, type = 'text', placeholder, step, min, suffix }: TextFieldProps) {
+export function TextField({ label, value, onChange, type = 'text', placeholder, step, min, suffix, descriptionId }: TextFieldProps) {
   return (
     <label className="flex flex-col gap-1 text-sm text-ink-soft dark:text-ink-soft-dark">
       {label}
       <div className="flex items-center gap-2">
         <input
           type={type}
+          aria-describedby={descriptionId}
           value={value}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}

@@ -11,9 +11,10 @@ interface ScaleSelectorProps {
 
 export function ScaleSelector({ label, value, onChange, hint }: ScaleSelectorProps) {
   const labelId = useId();
+  const hintId = useId();
 
   return (
-    <div role="group" aria-labelledby={labelId} className="flex flex-col gap-1">
+    <div role="group" aria-labelledby={labelId} aria-describedby={hint ? hintId : undefined} className="flex flex-col gap-1">
       <span id={labelId} className="text-sm text-ink-soft dark:text-ink-soft-dark">
         {label}
       </span>
@@ -35,7 +36,7 @@ export function ScaleSelector({ label, value, onChange, hint }: ScaleSelectorPro
           </button>
         ))}
       </div>
-      {hint && <span className="text-xs text-ink-soft dark:text-ink-soft-dark">{hint}</span>}
+      {hint && <span id={hintId} className="text-xs text-ink-soft dark:text-ink-soft-dark">{hint}</span>}
     </div>
   );
 }
