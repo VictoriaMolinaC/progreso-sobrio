@@ -27,6 +27,9 @@ export function buildDailyReminder(time: string, now = new Date()): string {
     'DURATION:PT5M',
     'RRULE:FREQ=DAILY',
     'SUMMARY:PS',
+    // En un calendario compartido: privado y sin aparecer como tiempo ocupado.
+    'CLASS:PRIVATE',
+    'TRANSP:TRANSPARENT',
     'BEGIN:VALARM',
     'TRIGGER:PT0M',
     'ACTION:DISPLAY',

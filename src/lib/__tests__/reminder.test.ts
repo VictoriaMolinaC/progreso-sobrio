@@ -23,6 +23,12 @@ describe('Recordatorio diario de calendario', () => {
     expect(content).not.toMatch(/progreso.?sobrio|abstinencia|sustancia|craving|racha|@ps\.local/i);
   });
 
+  it('queda privado y no marca tiempo ocupado en un calendario compartido', () => {
+    const lines = buildDailyReminder('20:00', new Date(2026, 11, 31, 10)).split('\r\n');
+    expect(lines).toContain('CLASS:PRIVATE');
+    expect(lines).toContain('TRANSP:TRANSPARENT');
+  });
+
   it('empieza el día siguiente si ya pasó la hora, incluyendo cambio de año', () => {
     const now = new Date(2026, 11, 31, 23, 0);
     expect(buildDailyReminder('08:00', now)).toContain('DTSTART:20270101T080000');

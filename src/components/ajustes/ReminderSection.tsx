@@ -47,7 +47,7 @@ export function ReminderSection() {
                 setTime(event.target.value);
                 setMessage(null);
               }}
-              className="min-h-11 rounded-xl border border-ink/20 bg-base px-3 py-2 text-ink dark:border-ink-dark/15 dark:bg-base-dark dark:text-ink-dark"
+              className="min-h-11 rounded-xl border border-ink/20 bg-base px-3 py-2 text-ink scheme-light dark:border-ink-dark/15 dark:bg-base-dark dark:text-ink-dark dark:scheme-dark"
             />
             <button
               type="submit"
