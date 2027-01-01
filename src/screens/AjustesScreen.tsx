@@ -4,6 +4,7 @@ import { ExportImportSection } from '../components/ajustes/ExportImportSection';
 import { HrThresholdSection } from '../components/ajustes/HrThresholdSection';
 import { LegalSection } from '../components/ajustes/LegalSection';
 import { PrivacyCoverSection } from '../components/ajustes/PrivacyCoverSection';
+import { ReminderSection } from '../components/ajustes/ReminderSection';
 import { ResetDataSection } from '../components/ajustes/ResetDataSection';
 import { ScreenTitle } from '../components/layout/ScreenTitle';
 
@@ -33,6 +34,7 @@ export function AjustesScreen({ hideOnLeave, onHideOnLeaveChange }: AjustesScree
       </div>
       <ContactsSection />
       <HrThresholdSection />
+      <ReminderSection />
       <ExportImportSection />
       <PrivacyCoverSection hideOnLeave={hideOnLeave} onChange={onHideOnLeaveChange} />
       <AndroidSection />
