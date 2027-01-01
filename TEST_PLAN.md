@@ -135,6 +135,50 @@ Feature: Respaldo y Restauración de Datos Locales
     And los datos restaurados deben reflejarse inmediatamente en el historial y las gráficas
 ```
 
+#### Recordatorio diario (versión web)
+
+```gherkin
+Feature: Recordatorio con archivo de calendario local
+
+  Scenario: Aviso de privacidad y cancelación
+    Given que Ajustes está abierto en la versión web y el dispositivo está sin conexión
+    When elijo una hora y pulso "Descargar recordatorio (.ics)"
+    Then veo el aviso sobre calendarios sincronizados con otros dispositivos
+    And el aviso indica que para importar en Google Calendar necesito un computador
+    And si cancelo no se descarga ni se modifica nada
+    And si confirmo obtengo ps-AAAA-MM-DD.ics sin solicitudes de red
+    And PRODID y UID no incluyen el nombre ni el dominio de la app
+
+  Scenario: Importación y alarma en Google Calendar
+    Given un archivo de recordatorio generado para una hora próxima
+    When lo importo desde un computador en un calendario de prueba de Google Calendar
+    Then reviso que el título y el aviso sean "PS", sin datos de salud
+    And que el evento se repita a diario a la hora local con alarma
+    And compruebo que la alarma suene en el teléfono sincronizado a la hora elegida
+    And que se pueda editar o quitar el recordatorio desde ese calendario
+
+  Scenario: Importación y alarma en Calendario de iPhone
+    Given un archivo de recordatorio generado para una hora próxima
+    When lo agrego a un calendario de prueba en el iPhone
+    Then reviso que el título y el aviso sean "PS", sin datos de salud
+    And que el evento se repita a diario a la hora local con alarma
+    And compruebo que la alarma suene en el iPhone a la hora elegida
+    And que se pueda editar o quitar el recordatorio desde ese calendario
+
+  Scenario: Aplicación Android nativa
+    Given que abro Ajustes dentro de la aplicación Android con su puente nativo
+    Then veo el aviso de que el recordatorio se puede descargar desde la versión web
+    And no se ofrece el formulario de descarga de calendario
+```
+
+La descarga queda cubierta en la PWA; el WebView Android todavía admite
+solamente respaldos JSON y CSV. Para comprobar la importación externa usa
+un calendario de prueba sin datos personales, con sonido y permisos de notificación
+activos; comprueba la notificación real y elimina el evento de prueba al terminar.
+Ver el evento o parsear el ICS no reemplaza comprobar las dos alarmas. La
+[ayuda de Google Calendar](https://support.google.com/calendar/answer/37118?hl=es-419)
+indica que los archivos ICS se importan desde un computador.
+
 #### Módulo 5: Seguridad en la App Android y Health Connect
 
 ```gherkin
