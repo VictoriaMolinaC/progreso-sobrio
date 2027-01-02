@@ -35,7 +35,11 @@ interface Habit {
 export function getInsights(logs: DailyLog[], habits: Habit[]): Insight[] {
   const insights: Insight[] = [];
 
-  const exercise = compareCravingByCondition(logs, (log) => (log.activityMinutes ?? 0) > 0);
+  // Un día sin minutos de actividad anotados no es un día sin actividad: queda fuera.
+  const exercise = compareCravingByCondition(
+    logs.filter((log) => log.activityMinutes !== undefined),
+    (log) => (log.activityMinutes ?? 0) > 0,
+  );
   if (exercise) {
     insights.push({
       text: `Los días que hiciste actividad física, tus ansias fueron de ${exercise.withAvg.toFixed(1)} en promedio (vs ${exercise.withoutAvg.toFixed(1)} los días que no).`,
